@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MeshShell } from "@baditaflorin/mesh-common";
+import { MeshShell, initialMeshRoomId } from "@baditaflorin/mesh-common";
 import { Jellybean } from "./features/jellybean/Jellybean";
 import { appConfig } from "./shared/config";
 
@@ -8,7 +8,7 @@ const STORAGE = {
 };
 
 export function App() {
-  const [roomId, setRoomId] = useState(() => localStorage.getItem(STORAGE.room) ?? "default");
+  const [roomId, setRoomId] = useState(() => initialMeshRoomId(appConfig));
 
   useEffect(() => {
     localStorage.setItem(STORAGE.room, roomId);
